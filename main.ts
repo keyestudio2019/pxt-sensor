@@ -185,29 +185,32 @@ namespace SU03Voice {
     //% h1.defl=170 h2.defl=85
     export function onFrameCommand(h1: number, h2: number, handler: (id: number) => void): void {
         let buf: number[] = [];
-        serial.onDataReceived(null, function () {
-            const s = serial.readString();
-            for (let i = 0; i < s.length; i++) {
-                buf.push(s.charCodeAt(i) & 0xFF);
-            }
-            while (buf.length >= 3) {
-                let idx = -1;
-                for (let i = 0; i < buf.length - 1; i++) {
-                    if (buf[i] === h1 && buf[i + 1] === h2) {
-                        idx = i;
+        control.inBackground(function () {
+            while (true) {
+                const s = serial.readString();
+                for (let i = 0; i < s.length; i++) {
+                    buf.push(s.charCodeAt(i) & 0xFF);
+                }
+                while (buf.length >= 3) {
+                    let idx = -1;
+                    for (let i = 0; i < buf.length - 1; i++) {
+                        if (buf[i] === h1 && buf[i + 1] === h2) {
+                            idx = i;
+                            break;
+                        }
+                    }
+                    if (idx < 0) {
+                        buf = [];
                         break;
                     }
+                    if (idx > 0) buf = buf.slice(idx);
+                    if (buf.length >= 3) {
+                        const id = buf[2];
+                        buf = buf.slice(3);
+                        handler(id);
+                    }
                 }
-                if (idx < 0) {
-                    buf = [];
-                    break;
-                }
-                if (idx > 0) buf = buf.slice(idx);
-                if (buf.length >= 3) {
-                    const id = buf[2];
-                    buf = buf.slice(3);
-                    handler(id);
-                }
+                basic.pause(10);
             }
         });
     }

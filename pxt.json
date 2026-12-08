@@ -1,14 +1,20 @@
 {
   "name": "microbit-sensor-kit-all-in-one",
   "description": "All-in-one MakeCode extension: SK6812, IR, UV, SU-03T voice, TM1650, DS1307, HC-SR04, MFRC522 (I2C), TCS34725 and OLED SSD1306 in a single main.ts.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "dependencies": {
     "core": "*"
   },
   "files": [
+    "README.md",
     "main.ts"
   ],
-  "targetDependencies": {},
+  "testFiles": [],
+  "public": true,
+  "supportedTargets": [
+    "microbit"
+  ],
+  "preferredEditor": "tsprj",
   "banner": ""
 }
